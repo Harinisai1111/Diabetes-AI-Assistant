@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mobile-toggle" onclick="toggleSidebar()">
+        &#9776;
+    </div>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <span>Diabetes AI Assistant</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-section">
+                <div class="nav-section-title">Authentication</div>
+                <div class="nav-item active" onclick="showSection('login', this)">
+                    <span class="nav-icon"></span>
+                    <span>Login / Register</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Dashboards</div>
+                <div class="nav-item" onclick="showSection('doctor', this)">
+                    <span class="nav-icon"></span>
+                    <span>Doctor Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="showSection('patient', this)">
+                    <span class="nav-icon"></span>
+                    <span>Patient Portal</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Analysis</div>
+                <div class="nav-item" onclick="showSection('input', this)">
+                    <span class="nav-icon"></span>
+                    <span>Data Input</span>
+                </div>
+                <div class="nav-item" onclick="showSection('analysis', this)">
+                    <span class="nav-icon"></span>
+                    <span>AI Analysis</span>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <h1 class="page-title" id="pageTitle">Authentication</h1>
+            <div class="user-info">
+                <span>User</span>
+                <div class="user-avatar">U</div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div id="login" class="content-section">
+                <div class="login-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Welcome to Diabetes AI Assistant</h2>
+                            <p class="card-subtitle">Please sign in to access your dashboard</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="role-selection">
+                                <div class="role-option selected">
+                                    <input type="radio" name="role" value="doctor" checked style="margin-right: 8px;">
+                                    <span>Healthcare Provider</span>
+                                </div>
+                                <div class="role-option">
+                                    <input type="radio" name="role" value="patient" style="margin-right: 8px;">
+                                    <span>Patient</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Email Address / Phone Number</label>
+                                <input type="text" class="form-input" placeholder="Enter your email or phone number">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-input" placeholder="Enter your password">
+                            </div>
+                            
+                            <button class="btn btn-primary" style="width: 100%; margin-bottom: 15px;">
+                                Sign In
+                            </button>
+                            
+                            <div style="text-align: center;">
+                                <a href="#" style="color: #60a5fa; text-decoration: none;" onclick="openModal(event)">Don't have an account? Create one</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="doctor" class="content-section hidden">
+                <div class="welcome-banner">
+                    <div class="welcome-content">
+                        <h1 class="welcome-title">Good Morning, User</h1>
+                        <p class="welcome-subtitle">You have 12 patients scheduled today with 3 requiring urgent attention</p>
+                        <div class="quick-actions">
+                            <a href="#" class="quick-action-btn">Today's Schedule</a>
+                            <a href="#" class="quick-action-btn">Urgent Cases</a>
+                            <a href="#" class="quick-action-btn">Weekly Report</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Patient Search & Selection</h2>
+                        <p class="card-subtitle">Find and manage your patients</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="Search by name, patient ID, or condition...">
+                        </div>
+                        
+                        <div class="patient-list">
+                            <div class="patient-item">
+                                <div class="patient-info">
+                                    <div class="patient-name">John Doe</div>
+                                    <div class="patient-meta">Type 2 Diabetes . Age: 45 . Last visit: 2 days ago</div>
+                                </div>
+                                <div class="status-badge status-high">High Risk</div>
+                            </div>
+                            <div class="patient-item">
+                                <div class="patient-info">
+                                    <div class="patient-name">Sarah Johnson</div>
+                                    <div class="patient-meta">Type 1 Diabetes . Age: 52 . Last visit: 1 week ago</div>
+                                </div>
+                                <div class="status-badge status-warning">Moderate</div>
+                            </div>
+                            <div class="patient-item">
+                                <div class="patient-info">
+                                    <div class="patient-name">Michael Chen</div>
+                                    <div class="patient-meta">Pre-diabetes . Age: 38 . Last visit: 3 days ago</div>
+                                </div>
+                                <div class="status-badge status-normal">Stable</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Patient Snapshot - John Doe</h3>
+                        <p class="card-subtitle">Comprehensive health overview</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-value">7.8%</div>
+                                <div class="metric-label">Last HbA1c</div>
+                                <div class="metric-trend trend-up">Increased by 0.3% from last visit</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value">155</div>
+                                <div class="metric-label">Avg Glucose (mg/dL)</div>
+                                <div class="metric-trend trend-up">Above target range</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value">2</div>
+                                <div class="metric-label">Hypo Episodes</div>
+                                <div class="metric-trend trend-down">Improved this week</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="patient" class="content-section hidden">
+                <div class="welcome-banner">
+                    <div class="welcome-content">
+                        <h1 class="welcome-title">Welcome back, John</h1>
+                        <p class="welcome-subtitle">Your health is looking better this week. Keep up the great work!</p>
+                        <div class="quick-actions">
+                            <a href="#" class="quick-action-btn">Log Glucose</a>
+                            <a href="#" class="quick-action-btn">Medications</a>
+                            <a href="#" class="quick-action-btn">Reports</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">7.8%</div>
+                        <div class="metric-label">My Last HbA1c</div>
+                        <div class="metric-trend trend-up">Target: <7.0%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">155</div>
+                        <div class="metric-label">7-Day Avg Glucose</div>
+                        <div class="metric-trend trend-down">Improving</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">2</div>
+                        <div class="metric-label">Hypo Episodes</div>
+                        <div class="metric-trend trend-normal">Past week</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Health Trends</h3>
+                        <p class="card-subtitle">Your progress over time</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-placeholder">
+                            Daily Glucose Trend Chart
+                        </div>
+                        <div class="chart-placeholder">
+                            Carb Intake vs Glucose Response
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="input" class="content-section hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">AI-Powered Data Analysis</h2>
+                        <p class="card-subtitle">Upload or input patient data for instant AI insights</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-container">
+                            <div class="input-placeholder">
+                                Describe patient symptoms, upload lab reports, or paste medical data...
+                            </div>
+                            <textarea class="input-area" placeholder="Enter patient information, symptoms, or paste lab results here..." style="display: none;"></textarea>
+                            <button class="run-button">
+                                Analyze
+                            </button>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+                            <button class="btn btn-secondary">
+                                Upload Lab Report
+                            </button>
+                            <button class="btn btn-secondary">
+                                Voice Input
+                            </button>
+                            <button class="btn btn-secondary">
+                                Glucose Meter Photo
+                            </button>
+                            <button class="btn btn-secondary">
+                                Manual Data Entry
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Processing Status</h3>
+                    </div>
+                    <div class="card-body">
+                        <div style="text-align: center; padding: 40px;">
+                            <div style="font-size: 48px; margin-bottom: 20px; color: #60a5fa;"></div>
+                            <div style="font-size: 18px; margin-bottom: 15px; color: #e2e8f0;">Analyzing diabetes-related parameters...</div>
+                            <div style="width: 100%; height: 6px; background: rgba(51, 65, 85, 0.5); border-radius: 3px; overflow: hidden; margin-bottom: 20px;">
+                                <div style="width: 65%; height: 100%; background: linear-gradient(90deg, #3b82f6, #1d4ed8); border-radius: 3px; animation: pulse 2s infinite;"></div>
+                            </div>
+                            <div style="color: #94a3b8;">Processing medical data with AI...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Auto-Generated Summary</h3>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                            <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; padding: 20px;">
+                                <div style="font-weight: 600; color: #ef4444; margin-bottom: 5px;">Fasting Glucose</div>
+                                <div style="font-size: 24px; font-weight: 700; color: #ef4444;">160 mg/dL</div>
+                                <div style="font-size: 12px; color: #94a3b8;">High - Above normal range</div>
+                            </div>
+                            <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 10px; padding: 20px;">
+                                <div style="font-weight: 600; color: #f59e0b; margin-bottom: 5px;">HbA1c</div>
+                                <div style="font-size: 24px; font-weight: 700; color: #f59e0b;">7.8%</div>
+                                <div style="font-size: 12px; color: #94a3b8;">Above target (<7.0%)</div>
+                            </div>
+                            <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 10px; padding: 20px;">
+                                <div style="font-weight: 600; color: #f59e0b; margin-bottom: 5px;">BMI</div>
+                                <div style="font-size: 24px; font-weight: 700; color: #f59e0b;">29.1</div>
+                                <div style="font-size: 12px; color: #94a3b8;">Overweight (84 kg)</div>
+                            </div>
+                            <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; padding: 20px;">
+                                <div style="font-weight: 600; color: #ef4444; margin-bottom: 5px;">Risk Level</div>
+                                <div style="font-size: 20px; font-weight: 700; color: #ef4444;">Moderate</div>
+                                <div style="font-size: 12px; color: #94a3b8;">Complications risk</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="analysis" class="content-section hidden">
+                <div class="welcome-banner">
+                    <div class="welcome-content">
+                        <h1 class="welcome-title">AI Analysis Complete</h1>
+                        <p class="welcome-subtitle">Comprehensive diabetes assessment with personalized recommendations</p>
+                        <div class="quick-actions">
+                            <a href="#" class="quick-action-btn">View Full Report</a>
+                            <a href="#" class="quick-action-btn">Adjust Prescription</a>
+                            <a href="#" class="quick-action-btn">Share with Patient</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Clinical Parameters Analysis</h2>
+                        <p class="card-subtitle">AI-powered assessment of key diabetes indicators</p>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: rgba(30, 41, 59, 0.6); border-radius: 10px;">
+                                <span style="font-weight: 500; color: #e2e8f0;">FPG (Fasting)</span>
+                                <span style="font-weight: 600; color: #ef4444;">160 mg/dL</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: rgba(30, 41, 59, 0.6); border-radius: 10px;">
+                                <span style="font-weight: 500; color: #e2e8f0;">PPG (Post-meal)</span>
+                                <span style="font-weight: 600; color: #ef4444;">210 mg/dL</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: rgba(30, 41, 59, 0.6); border-radius: 10px;">
+                                <span style="font-weight: 500; color: #e2e8f0;">HbA1c</span>
+                                <span style="font-weight: 600; color: #f59e0b;">7.8%</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: rgba(30, 41, 59, 0.6); border-radius: 10px;">
+                                <span style="font-weight: 500; color: #e2e8f0;">Blood Pressure</span>
+                                <span style="font-weight: 600; color: #f59e0b;">135/90</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-placeholder">
+                            HbA1c Trend vs Target (Past 3 Months)
+                        </div>
+                        <div class="chart-placeholder">
+                            Glucose Variability Analysis (CGM-Style)
+                        </div>
+                        <div class="chart-placeholder">
+                            Weight & BMI Progression
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prescription-box">
+                    <h4 style="margin-bottom: 20px; color: #60a5fa; display: flex; align-items: center; gap: 10px;">
+                        AI-Generated Treatment Recommendations
+                    </h4>
+                    
+                    <div class="prescription-item">
+                        <div style="font-weight: 600; color: #f1f5f9; margin-bottom: 8px;">Medication Adjustments</div>
+                        <div style="color: #94a3b8; margin-bottom: 10px;">
+                            • <strong>Metformin 500mg</strong> - Continue twice daily with meals<br>
+                            • <strong>Insulin Glargine</strong> - Increase evening dose from 20 to 22 units<br>
+                            • <strong>New Addition:</strong> Consider Empagliflozin 10mg once daily
+                        </div>
+                    </div>
+
+                    <div class="prescription-item">
+                        <div style="font-weight: 600; color: #f1f5f9; margin-bottom: 8px;">Lifestyle Interventions</div>
+                        <div style="color: #94a3b8;">
+                            • Increase physical activity to 150+ minutes moderate exercise weekly<br>
+                            • Reduce refined carbohydrate intake by 30%<br>
+                            • Implement structured meal timing<br>
+                            • Daily blood glucose monitoring (4x per day)
+                        </div>
+                    </div>
+
+                    <div class="prescription-item">
+                        <div style="font-weight: 600; color: #f1f5f9; margin-bottom: 8px;">Follow-up Schedule</div>
+                        <div style="color: #94a3b8;">
+                            • Next appointment: 2 weeks (medication adjustment review)<br>
+                            • HbA1c recheck: 3 months<br>
+                            • Nutrition counseling: Schedule within 1 week<br>
+                            • Eye exam: Due within 6 months
+                        </div>
+                    </div>
+
+                    <div class="prescription-item">
+                        <div style="font-weight: 600; color: #f1f5f9; margin-bottom: 8px;">Monitoring Alerts</div>
+                        <div style="color: #ef4444;">
+                            • Watch for signs of hypoglycemia with increased insulin<br>
+                            • Monitor blood pressure - consider antihypertensive if remains elevated<br>
+                            • Patient education on carb counting recommended
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px; flex-wrap: wrap;">
+                    <button class="btn btn-primary">
+                        Save to Patient Record
+                    </button>
+                    <button class="btn btn-secondary">
+                        Continue with Same Patient
+                    </button>
+                    <button class="btn btn-secondary">
+                        Select New Patient
+                    </button>
+                    <button class="btn btn-secondary">
+                        Generate Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="registrationModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <div class="card-header" style="background: transparent; border: none;">
+                <h2 class="card-title">Create a New Account</h2>
+                <p class="card-subtitle">Join the Diabetes AI Assistant community</p>
+            </div>
+            <div class="card-body">
+                <div class="role-selection">
+                    <div class="role-option selected">
+                        <input type="radio" name="registerRole" value="doctor" checked style="margin-right: 8px;">
+                        <span>Healthcare Provider</span>
+                    </div>
+                    <div class="role-option">
+                        <input type="radio" name="registerRole" value="patient" style="margin-right: 8px;">
+                        <span>Patient</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" placeholder="Enter your email address">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Create Password</label>
+                    <input type="password" class="form-input" placeholder="Create a strong password">
+                </div>
+                
+                <button class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                    Register
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
